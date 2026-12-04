@@ -64,6 +64,22 @@ const EVENTBRITE = readFileSync(at('js/config.js'), 'utf8').match(/EVENTBRITE_UR
    produces. A weekly recurrence has no fixed date to bake, so it is left to
    the script, which knows what day it is. */
 const rows = JSON.parse(readFileSync(at('assets/data/events.json'), 'utf8'));
+
+/* A merge once kept both sides of the same record and the board showed the act
+   twice, live, with the two copies disagreeing on the price. The id is what
+   makes an event one event, so a repeat means two rows that should be one. */
+const byId = new Map();
+const repeats = [];
+for (const r of rows) {
+  if (!r.id) continue;
+  if (byId.has(r.id)) repeats.push(r.id); else byId.set(r.id, r);
+}
+if (repeats.length) {
+  console.error(`\nevents.json has ${repeats.length} duplicate id(s):\n`);
+  for (const id of [...new Set(repeats)]) console.error('  - ' + id);
+  console.error('\nEach event is one row. Delete the extra copy.\n');
+  process.exit(1);
+}
 const now = new Date();
 const events = rows
   .filter(r => r.published !== false && r.recurrence !== 'weekly' && r.starts_at)
@@ -171,12 +187,20 @@ function priceOf(text) {
   return m ? m[1] : null;
 }
 
+const VENUE = 'Speakeasy Ottawa, 55 York Street in the ByWard Market';
+
 function describe(ev) {
   if (ev.blurb) return ev.blurb;
   const who = ev.kicker ? `${ev.title} — ${ev.kicker}.` : `${ev.title}.`;
+  /* A night the room is booked out is neither ticketed nor free music. It
+     used to fall through to the music sentence and tell Google there was
+     free live music with dinner on a night nobody could come to. */
+  if (/not open to the public/i.test(ev.priceText || '')) {
+    return `${who} The room is booked for a private event at ${VENUE} and is not open to the public that night.`;
+  }
   const how = ev.ticketed
-    ? 'Ticketed show at Speakeasy Ottawa, 55 York Street in the ByWard Market.'
-    : 'Live music with dinner at Speakeasy Ottawa, 55 York Street in the ByWard Market. Free.';
+    ? `Ticketed show at ${VENUE}.`
+    : `Live music with dinner at ${VENUE}. Free.`;
   return `${who} ${how}`;
 }
 

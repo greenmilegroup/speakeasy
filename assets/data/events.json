@@ -855,18 +855,48 @@
     "published": true
   },
   {
-    "id": "martin-leblanc-2026-12-03",
-    "title": "Martin Leblanc",
-    "kicker": "Saxophone",
-    "category": "music",
+    "category": "special",
     "blurb": "",
-    "starts_at": "2026-12-03T19:00:00-05:00",
     "recurrence": "none",
-    "duration_min": 60,
-    "price_text": "No cover",
+    "duration_min": 540,
+    "price_text": "Not open to the public",
     "image_url": "",
     "ticket_url": "",
     "ticketed": false,
-    "published": true
+    "published": true,
+    "id": "private-event-2026-12-04",
+    "title": "Private event",
+    "kicker": "Full buyout",
+    "starts_at": "2026-12-04T16:00:00-05:00"
+  },
+  {
+    "category": "music",
+    "blurb": "",
+    "recurrence": "none",
+    "duration_min": 60,
+    "price_text": "Free",
+    "image_url": "",
+    "ticket_url": "",
+    "ticketed": false,
+    "published": true,
+    "id": "martin-leblanc-2026-12-05",
+    "title": "Martin Leblanc",
+    "kicker": "Saxophone",
+    "starts_at": "2026-12-05T19:00:00-05:00"
+  },
+  {
+    "category": "music",
+    "blurb": "",
+    "recurrence": "none",
+    "duration_min": 60,
+    "price_text": "Free",
+    "image_url": "",
+    "ticket_url": "",
+    "ticketed": false,
+    "published": true,
+    "id": "martin-leblanc-2026-12-05-2100",
+    "title": "Martin Leblanc",
+    "kicker": "Saxophone",
+    "starts_at": "2026-12-05T21:00:00-05:00"
   }
 ]
