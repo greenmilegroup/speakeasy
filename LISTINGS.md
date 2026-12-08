@@ -42,6 +42,12 @@ Sunday through Wednesday are listed as **closed** on every listing. The room
 does open those days for a booked show or a private event, but not to anyone
 turning up without a ticket, and a listing has no way to say "sometimes".
 
+**Holiday closures** — **Friday 25 December, closed.** A Friday is normally a
+service night, so this has to be set as a *special hours* exception on each
+listing, not left to the weekly pattern. On the site it lives in
+`CLOSED_DATES` in `js/hours.js`, which is what stops the badge reading "Open
+now" that day.
+
 **Happy hour** — from doors until 6 PM, and 10 PM to close: Thursday from
 5 PM, Friday and Saturday from 4 PM.
 
@@ -72,6 +78,7 @@ they ever reach the site.
 
 - Name, address, phone
 - Opening hours, and **Closed on Mondays**
+- **Special hours** → 25 December, closed (Google asks before each holiday; it is easy to click past)
 - More hours → Happy hour (the 4 a.m. was here; fixed, but worth a glance)
 - The description, for the old venue name or the Shaw Centre
 - Photos and menu link
