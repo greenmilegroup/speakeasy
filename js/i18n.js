@@ -631,6 +631,8 @@ const FR = {
   "btl 380": "bout. 380",
   "btl 750": "bout. 750",
   "Night by night": "Soir après soir",
+  "Dinner & velvet masquerade party": "Souper et bal masqué velours",
+  "With Alyssa Hope.": "Avec Alyssa Hope.",
   "The nights marked in red are ticketed, sold on Eventbrite.": "Les soirs en rouge sont à billets, vendus sur Eventbrite.",
   "Ticketed": "À billets",
   "On Stage": "Sur Scène",

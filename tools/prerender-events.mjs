@@ -190,7 +190,6 @@ function priceOf(text) {
 const VENUE = 'Speakeasy Ottawa, 55 York Street in the ByWard Market';
 
 function describe(ev) {
-  if (ev.blurb) return ev.blurb;
   const who = ev.kicker ? `${ev.title} — ${ev.kicker}.` : `${ev.title}.`;
   /* A night the room is booked out is neither ticketed nor free music. It
      used to fall through to the music sentence and tell Google there was
@@ -201,7 +200,10 @@ function describe(ev) {
   const how = ev.ticketed
     ? `Ticketed show at ${VENUE}.`
     : `Live music with dinner at ${VENUE}. Free.`;
-  return `${who} ${how}`;
+  /* A blurb adds to the description, it does not stand in for it. On its own,
+     "With Alyssa Hope." told Google neither where the night is nor how to
+     get in. */
+  return ev.blurb ? `${who} ${ev.blurb} ${how}` : `${who} ${how}`;
 }
 
 function eventLd(ev) {
