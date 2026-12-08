@@ -1096,17 +1096,17 @@
   },
   {
     "category": "special",
-    "blurb": "",
+    "blurb": "With Alyssa Hope.",
     "recurrence": "none",
     "duration_min": 300,
     "price_text": "Ticketed",
     "image_url": "",
-    "ticket_url": "",
+    "ticket_url": "https://www.eventbrite.ca/e/new-years-eve-2027-at-speakeasy-ottawa-dinner-velvet-masquerade-party-tickets-2005583163230",
     "ticketed": true,
     "published": true,
     "id": "new-years-eve-2026-12-31",
     "title": "New Year's Eve",
-    "kicker": "With Alyssa Hope",
+    "kicker": "Dinner & velvet masquerade party",
     "starts_at": "2026-12-31T20:00:00-05:00"
   }
 ]
