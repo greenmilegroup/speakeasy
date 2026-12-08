@@ -35,6 +35,24 @@ export const SCHEDULE = {
   6: { open: 16 * 60, close: 25 * 60 },        // Saturday    4 PM - 1 AM
 };
 
+/* Nights the room is shut although the weekly schedule says it is open: a
+   holiday, a night off, a renovation. SCHEDULE answers "which nights of the
+   week"; this answers "except this one". Keyed by the local date, valued with
+   the reason, which the open/closed badge shows in place of the next opening.
+
+   Christmas Day 2026 is a Friday. Without this the site would have told
+   anyone who checked that the bar was open until 1 AM. */
+export const CLOSED_DATES = {
+  '2026-12-25': 'Christmas Day',
+};
+
+/** The local date as YYYY-MM-DD, which is how CLOSED_DATES is keyed. */
+export const isoDate = (d) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+/** Why this date is shut, or null if the weekly schedule stands. */
+export const closedOn = (d) => CLOSED_DATES[typeof d === 'string' ? d : isoDate(d)] ?? null;
+
 export const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 export const clock = (m) => { m %= 1440; const h = (m / 60) | 0, mm = m % 60, ap = h >= 12 ? 'PM' : 'AM', hh = h % 12 || 12; return mm ? `${hh}:${String(mm).padStart(2, '0')} ${ap}` : `${hh} ${ap}`; };
 export const span = (s, cap) => `${clock(s.open)} to ${closeLabel(s.close, cap)}`;
@@ -45,11 +63,19 @@ export const closeLabel = (m, cap) => (m === 1440 ? (cap ? 'Midnight' : 'midnigh
 /* Friday's session ends at 1 AM on Saturday. Asking "are we open?" at 00:30 on
    Saturday must therefore look at Friday, or the bar reads Closed while it is
    serving. Returns the session in progress, with the minute it ends. */
-export function openSession(day, mins) {
+export function openSession(day, mins, date) {
+  if (date && closedOn(date)) return null;
   const today = SCHEDULE[day];
   if (today && mins >= today.open && mins < today.close) return { until: today.close };
   const yesterday = SCHEDULE[(day + 6) % 7];
   if (yesterday && yesterday.close > 1440 && mins < yesterday.close - 1440) {
+    /* A night that was shut has no small hours to run into: at 00:30 on Boxing
+       Day the bar is not still serving Christmas Day's session. */
+    if (date) {
+      const prev = new Date(date);
+      prev.setDate(prev.getDate() - 1);
+      if (closedOn(prev)) return null;
+    }
     return { until: yesterday.close };
   }
   return null;

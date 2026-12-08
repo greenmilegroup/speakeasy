@@ -43,7 +43,7 @@ export const $  = (s, c = document) => c.querySelector(s);
 export const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
 import { initLang } from './i18n.js';
 import { societyHtml } from './society.js';
-import { SCHEDULE, DAY_NAMES, clock, span, closeLabel, openSession, nightsOpen, hoursSentence } from './hours.js';
+import { SCHEDULE, DAY_NAMES, clock, span, closeLabel, openSession, nightsOpen, hoursSentence, closedOn } from './hours.js';
 
 const TEL = '+16132416221';
 const OPENTABLE = 'https://www.opentable.com/r/speakeasy-tapas-lounge-ottawa';
@@ -364,15 +364,24 @@ function hours() {
   const day = tor.getDay(), mins = tor.getHours() * 60 + tor.getMinutes(), s = SCHEDULE[day];
   // Not simply SCHEDULE[today]: a Friday that runs to 1 AM is still open at
   // half past midnight on Saturday.
-  const session = openSession(day, mins);
+  const session = openSession(day, mins, tor);
+  const shutToday = closedOn(tor);
   if (status) {
     const txt = $('.status__text', status);
     if (session) { status.classList.add('open'); txt.textContent = `Open now · until ${closeLabel(session.until)}`; }
     else {
       status.classList.add('closed');
-      let next = (s && mins < s.open) ? { d: day, m: s.open } : null;
-      if (!next) for (let i = 1; i <= 7; i++) { const dd = (day + i) % 7; if (SCHEDULE[dd]) { next = { d: dd, m: SCHEDULE[dd].open }; break; } }
-      txt.textContent = next ? `Closed · opens ${next.d === day ? 'today' : NAMES[next.d].slice(0, 3)} ${fmt(next.m)}` : 'Closed';
+      let next = (s && !shutToday && mins < s.open) ? { d: day, m: s.open } : null;
+      /* Step by real dates, not days of the week, so a closed date is skipped
+         rather than offered as the next opening. */
+      if (!next) for (let i = 1; i <= 14; i++) {
+        const when = new Date(tor); when.setDate(when.getDate() + i);
+        const dd = when.getDay();
+        if (SCHEDULE[dd] && !closedOn(when)) { next = { d: dd, m: SCHEDULE[dd].open }; break; }
+      }
+      txt.textContent = shutToday
+        ? `Closed · ${shutToday}`
+        : next ? `Closed · opens ${next.d === day ? 'today' : NAMES[next.d].slice(0, 3)} ${fmt(next.m)}` : 'Closed';
     }
   }
   if (tbody) tbody.innerHTML = [2, 3, 4, 5, 6, 0, 1].map(d =>
