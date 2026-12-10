@@ -34,7 +34,8 @@ below is still true.
 
 | | |
 | --- | --- |
-| Sunday – Wednesday | **Closed** to walk-ins — ticketed shows and private events only |
+| Sunday | **Closed** to walk-ins — ticketed concerts only |
+| Monday – Wednesday | **Closed** to walk-ins — private events only |
 | Thursday | 5 PM – 11 PM |
 | Friday – Saturday | 4 PM – 1 AM |
 

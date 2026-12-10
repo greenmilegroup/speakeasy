@@ -26,7 +26,7 @@
    written as closed here because that is what they are to somebody deciding
    whether to turn up without a ticket. */
 export const SCHEDULE = {
-  0: null,                                      // Sunday      ticketed shows and private bookings only
+  0: null,                                      // Sunday      ticketed concerts only
   1: null,                                      // Monday      private events only
   2: null,                                      // Tuesday     private events only
   3: null,                                      // Wednesday   closed for the winter
