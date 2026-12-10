@@ -528,8 +528,8 @@ const FR = {
   "The Table runs all evening on Thursday, and happy hour opens with it: dollar oysters, the cocktail of the week at half price and $5 house spirits until six. Live music with dinner every night we're open.":
     "La Table est servie toute la soirée le jeudi, et le happy hour commence avec elle : huîtres à un dollar, cocktail de la semaine à moitié prix et alcools de la maison à 5 $ jusqu'à 18 h. Musique live avec le souper tous les soirs d'ouverture.",
   "What's on stage →": "Sur scène →",
-  "Sunday to Wednesday we open for ticketed shows and private events. You can book a private event any day of the week.":
-    "Du dimanche au mercredi, nous ouvrons pour les spectacles sur billet et les événements privés. Vous pouvez réserver un événement privé n'importe quel jour de la semaine.",
+  "Closed to walk-ins Sunday to Wednesday. Sundays we open for ticketed concerts, and any day of the week for a private event.":
+    "Fermé aux visiteurs sans réservation du dimanche au mercredi. Le dimanche, nous ouvrons pour les concerts à billets, et n'importe quel jour de la semaine pour un événement privé.",
   "book the room": "réserver la salle",
   ", or": ", ou",
   "Full details →": "Tous les détails →",
