@@ -685,7 +685,7 @@ const FR = {
   "Speakeasy Ottawa gift cards and certificates, $50 to $200. Collect it at the restaurant or have it emailed. Never expires, no fees. 55 York Street, ByWard Market.":
     "Chèques-cadeaux du Speakeasy Ottawa, de 50 $ à 200 $. À récupérer au restaurant ou à recevoir par courriel. Sans expiration, sans frais. 55, rue York, Marché By.",
   "Gift certificates": "Chèques-cadeaux",
-  "Gift Cards": "Chèques-cadeaux",
+  "Gifts": "Cadeaux",
   "Give an Evening": "Offrez une soirée",
   "A table, a bottle, and the stage lit. Choose an amount and we will have it waiting at the door or in their inbox.":
     "Une table, une bouteille et la scène allumée. Choisissez un montant et nous l'aurons prêt à la porte ou dans leur boîte de réception.",

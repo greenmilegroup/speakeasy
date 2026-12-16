@@ -1392,7 +1392,7 @@ body{font-weight:500;font-size:clamp(17.5px,1.2vw,19.5px);line-height:1.62}
 .nav.scrolled::before{opacity:0}
 .nav__links a{font-size:.79rem;letter-spacing:.09em;font-weight:var(--w-deco);
   color:#f0e8d4;text-shadow:0 1px 12px rgba(0,0,0,.85)}
-.nav__links{gap:24px}
+.nav__links{gap:clamp(13px,1.45vw,24px)}
 .nav__links a:hover{color:#fff}
 .nav__links a.active{color:var(--gold-hi)}
 .nav__name{font-size:1.16rem;font-weight:var(--w-deco)}
@@ -1659,7 +1659,10 @@ body{font-size:clamp(18px,0.29vw + 16.9px,19.5px);line-height:1.65}
 .nav__links{flex:none;margin-left:auto}
 
 @media (min-width:1501px){
-  .nav__links{gap:22px}
+  /* 22px left the French bar 3px of slack at 1600 — inside the margin by which
+     font metrics differ between platforms, so a Windows machine could have
+     wrapped it. 18px is still airy at this letter-spacing and leaves 31px. */
+  .nav__links{gap:18px}
   .nav__links a{font-size:.9rem;letter-spacing:.07em}
 }
 @media (max-width:1500px){
@@ -1684,6 +1687,18 @@ body{font-size:clamp(18px,0.29vw + 16.9px,19.5px);line-height:1.65}
 @media (max-width:1080px){
   .nav__links,.nav__call{display:none}
   .nav__toggle{display:flex}
+}
+
+/* The French labels run half again as long as the English ones ("Événements
+   Privés" against "Host Your Event"), so with eight links the bar needs about
+   120px more room than the English one and runs out at 1200 rather than 1080.
+   Rather than cut a link or shrink the type for everybody, the burger takes
+   over earlier on the French pages alone. Measured, both languages, 1025 to
+   1600: with this, nothing overflows. */
+@media (max-width:1200px){
+  :root[lang="fr-CA"] .nav__links,
+  :root[lang="fr-CA"] .nav__call{display:none}
+  :root[lang="fr-CA"] .nav__toggle{display:flex}
 }
 
 /* The only word set in CSS content, so the text walker cannot reach it. */
@@ -1988,10 +2003,12 @@ html:not(.js) .enq[hidden]{display:block!important}
 .society__form .kicker{margin-bottom:.3rem}
 .society__form-title{margin:0 0 .4rem;font-size:.98rem}
 .society__form .form__hint{margin-bottom:1rem}
-/* Seven links fit the bar from 1200px up; between that and the menu button the
-   logo already goes home, so Home steps out of the row. It stays in the phone
-   menu and the footer. */
-@media (max-width:1240px) and (min-width:1025px){.nav__links a[data-p="home"]{display:none}}
+/* Eight links now, and the French labels run half again as long as the English
+   ones ("Événements Privés" against "Host Your Event"), so the bar runs out of
+   room well before the burger would take over. The logo already goes home, so
+   Home steps out of the row first. It stays in the phone menu and the footer.
+   Measured, not guessed: every width from 1025 to 1600 fits in both languages. */
+@media (max-width:1400px) and (min-width:1025px){.nav__links a[data-p="home"]{display:none}}
 .mcard{width:min(420px,100%)}
 
 /* ---- numbered plain-words terms (society.html) ---- */

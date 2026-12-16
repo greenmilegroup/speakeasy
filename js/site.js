@@ -63,7 +63,6 @@ const FINE = `<span>© 2022 Speakeasy Ottawa · ByWard Market · Please enjoy re
 const MORE = [
   ['happy', 'happy-hour.html', 'Happy Hour'],
   ['prix', 'prix-fixe.html', 'Three Courses'],
-  ['gift', 'gift-cards.html', 'Gift Cards'],
 ];
 
 const NAV = [
@@ -74,6 +73,7 @@ const NAV = [
   ['private', 'host-your-event.html', 'Host Your Event'],
   ['visit', 'visit.html', 'Reservations'],
   ['society', 'society.html', 'The Society'],
+  ['gift', 'gift-cards.html', 'Gifts'],
 ];
 
 /* ---------- toast (exported) ---------- */
