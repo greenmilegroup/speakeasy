@@ -125,6 +125,10 @@ project → Settings → Environment variables**, for Production *and* Preview:
 | `SOCIETY_JOIN_URL` | the Stripe payment link for the $50/month membership | Plaintext |
 | `STRIPE_WEBHOOK_SECRET` | the `whsec_…` signing secret from the Stripe webhook endpoint | **Secret** (Encrypt) |
 | `STRIPE_SECRET_KEY` | optional; only so a cancellation can name the member | **Secret** (Encrypt) |
+| `GIFT_50_URL` | the Stripe payment link for the $50 gift certificate | Plaintext |
+| `GIFT_100_URL` | likewise, $100 | Plaintext |
+| `GIFT_150_URL` | likewise, $150 | Plaintext |
+| `GIFT_200_URL` | likewise, $200 | Plaintext |
 
 `RESEND_API_KEY` must be added with **Encrypt**. The other three are optional —
 the defaults in the code match the values above.
@@ -219,6 +223,81 @@ identify traffic lights.
 The application form sends the applicant's details but cannot carry a file. The
 confirmation asks them to email the résumé to `info@speakeasyottawa.com`
 separately. Resend can take attachments if a proper upload is wanted later.
+
+## Gift certificates
+
+Four amounts on `/gift-cards`: **$50, $100, $150, $200**. Each button goes to
+`/api/gift?amount=…`, which looks up that amount's payment link and forwards
+the buyer to Stripe. The links live in the four `GIFT_*_URL` variables above
+and nowhere else, so changing one is a dashboard edit, not a code change.
+
+**The page works before the links exist.** A variable that is empty, mistyped,
+not a Stripe URL, or a test-mode link sends the buyer to the "call us" block at
+the foot of the page instead of to a broken checkout. Same `payable()` check
+the Society Join button uses, exported from `functions/api/join.js` so there is
+one copy of it rather than two that can drift.
+
+### No HST on the sale
+
+**Do not add tax to these prices.** Selling a gift certificate is deemed not to
+be a supply under [section 181.2 of the Excise Tax
+Act](https://laws-lois.justice.gc.ca/eng/acts/E-15/section-181.2.html), and the
+CRA says the same in [policy statement
+P-202](https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/p-202/gift-certificates.html).
+HST is charged when the certificate is spent, on that bill, like any other.
+
+So $50 is a $50 price with no tax behaviour set — which is simpler than the
+membership, where HST had to be built into $56.50 because a Payment Link
+cannot carry a fixed rate.
+
+### Ontario rules the page already promises
+
+A gift card like this **cannot carry an expiry date**, and no activation,
+dormancy or monthly fee may be charged against it
+([Ontario](https://www.ontario.ca/page/buying-or-using-gift-cards)). The page
+says so in plain words. Honour it.
+
+### Setting it up in Stripe
+
+One product, four prices, four payment links, all in **live mode**.
+
+| | |
+| --- | --- |
+| Product | **Speakeasy Ottawa Gift Certificate** |
+| Prices | 50.00, 100.00, 150.00, 200.00 CAD, **one-time**, no tax behaviour |
+| Payment Links | one per price, active, live mode |
+| Metadata on each link | **`purpose` = `gift-certificate`** |
+| After payment | redirect to `https://speakeasyottawa.com/gift-cards` |
+| Collect | name, email, phone |
+
+**The metadata is not optional.** The webhook decides a one-time payment is a
+gift certificate by `purpose`, and nothing else. An event deposit can also be a
+one-off $100, and must not be mistaken for one. A link without it takes the
+money and sends no notification; the payment still shows in Stripe.
+
+Add these **custom fields** to every link, with exactly these keys, because the
+webhook reads them by key:
+
+| Key | Label | Type | Required |
+| --- | --- | --- | --- |
+| `delivery` | How should we get it to you? | Dropdown: `pickup` = "I will collect it at the restaurant", `email` = "Email it to the recipient" | yes |
+| `recipient` | Who is it for? | Text | no |
+| `recipientemail` | Their email, if we are sending it | Text | no |
+| `message` | A short message to write on it | Text | no |
+
+### What happens when somebody buys one
+
+Stripe takes the payment and emails the receipt. The webhook already running at
+`/api/stripe-webhook` sends the order to `CONTACT_TO` with the delivery choice
+in the subject line, so the inbox says what to do without opening anything:
+
+```
+Gift certificate $100.00 — EMAIL to the recipient
+```
+
+Then a person here writes the certificate and either leaves it at the host
+stand or emails it. Nothing about that part is automatic, and the page promises
+one business day for a digital one.
 
 ## Is the live site up to date?
 

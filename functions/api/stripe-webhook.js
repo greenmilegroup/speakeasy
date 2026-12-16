@@ -1,7 +1,8 @@
 /* Cloudflare Pages Function — POST /api/stripe-webhook
  *
  * Stripe tells the site when a Society membership starts or ends, so the
- * member list keeps itself. Nobody has to watch a dashboard.
+ * member list keeps itself, and when a gift certificate is bought, so the
+ * order reaches the inbox. Nobody has to watch a dashboard.
  *
  * On a new membership: the venue is emailed, and the person is marked a member
  * in the Resend list they are probably already on (they applied for a card
@@ -127,6 +128,42 @@ async function mark(env, address, state, name) {
 
 /* ---------- the events worth acting on ---------- */
 
+/* A gift certificate is a one-off payment, not a subscription, and nothing
+   about it is automatic: somebody here has to print a certificate or write an
+   email. So the whole order goes to the inbox in one message, with the
+   delivery choice at the top, because that is the thing that decides what
+   happens next.
+
+   Keyed on metadata rather than on the amount: an event deposit can also be a
+   one-time payment of $100, and must not be mistaken for a gift. */
+function field(session, key) {
+  const f = (session.custom_fields || []).find(x => x.key === key);
+  if (!f) return '';
+  return f.dropdown?.value || f.text?.value || f.numeric?.value || '';
+}
+
+const DELIVERY = { pickup: 'COLLECT at the restaurant', email: 'EMAIL to the recipient' };
+
+async function onGiftPurchase(env, session) {
+  const d = session.customer_details || {};
+  const how = field(session, 'delivery');
+  const amount = money(session.amount_total, session.currency);
+  await email(env, `Gift certificate ${amount} — ${DELIVERY[how] || 'delivery not given'}`, [
+    ['Deliver how', DELIVERY[how] || `not given (raw: ${how || 'empty'})`],
+    ['Amount', amount],
+    ['Bought by', d.name],
+    ['Their email', d.email],
+    ['Their phone', d.phone],
+    ['For (recipient)', field(session, 'recipient')],
+    ['Send it to', field(session, 'recipientemail')],
+    ['Message to write on it', field(session, 'message')],
+    ['Next', how === 'email'
+      ? 'Email the certificate within one business day, as the page promises.'
+      : 'Write the certificate and leave it at the host stand under the buyer\'s name.'],
+    ['No HST was charged', 'Correct — tax applies when it is redeemed, not now.'],
+  ]);
+}
+
 async function onSubscriptionStart(env, session) {
   const d = session.customer_details || {};
   const stored = await mark(env, d.email, 'member', (d.name || '').split(' ')[0]);
@@ -187,6 +224,10 @@ export async function onRequestPost({ request, env }) {
     if (event.type === 'checkout.session.completed'
         && o.mode === 'subscription' && o.payment_status === 'paid') {
       await onSubscriptionStart(env, o);
+    } else if (event.type === 'checkout.session.completed'
+        && o.mode === 'payment' && o.payment_status === 'paid') {
+      if (o.metadata?.purpose === 'gift-certificate') await onGiftPurchase(env, o);
+      else console.log('stripe-webhook: one-time payment, no known purpose', o.id);
     } else if (event.type === 'customer.subscription.deleted') {
       await onSubscriptionEnd(env, o);
     }

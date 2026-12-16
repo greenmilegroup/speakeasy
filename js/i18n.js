@@ -680,6 +680,63 @@ const FR = {
   "The Table &": "La Table &",
   "Happy Hour.": "Happy Hour.",
 
+  /* ---- gift certificates ---- */
+  "Gift Certificates · Speakeasy Ottawa": "Chèques-cadeaux · Speakeasy Ottawa",
+  "Speakeasy Ottawa gift cards and certificates, $50 to $200. Collect it at the restaurant or have it emailed. Never expires, no fees. 55 York Street, ByWard Market.":
+    "Chèques-cadeaux du Speakeasy Ottawa, de 50 $ à 200 $. À récupérer au restaurant ou à recevoir par courriel. Sans expiration, sans frais. 55, rue York, Marché By.",
+  "Gift certificates": "Chèques-cadeaux",
+  "Gift Cards": "Chèques-cadeaux",
+  "Give an Evening": "Offrez une soirée",
+  "A table, a bottle, and the stage lit. Choose an amount and we will have it waiting at the door or in their inbox.":
+    "Une table, une bouteille et la scène allumée. Choisissez un montant et nous l'aurons prêt à la porte ou dans leur boîte de réception.",
+  "It never expires.": "Il n'expire jamais.",
+
+  "Choose an amount": "Choisissez un montant",
+  "Any of these": "L'un de ces",
+  "four.": "quatre.",
+  "Paid by card through Stripe. We never see your card number.":
+    "Payé par carte via Stripe. Nous ne voyons jamais votre numéro de carte.",
+  "$100": "100 $",
+  "$150": "150 $",
+  "$200": "200 $",
+  "Buy $50": "Acheter 50 $",
+  "Buy $100": "Acheter 100 $",
+  "Buy $150": "Acheter 150 $",
+  "Buy $200": "Acheter 200 $",
+  "A drink and a plate or two.": "Un verre et une assiette ou deux.",
+  "Dinner for two on a music night.": "Un souper pour deux un soir de musique.",
+  "Dinner, cocktails and dessert.": "Souper, cocktails et dessert.",
+  "An evening with nothing held back.": "Une soirée sans rien retenir.",
+  "No tax is added. $50 buys $50 to spend; tax applies when it is used, as on any bill.":
+    "Aucune taxe n'est ajoutée. 50 $ donnent 50 $ à dépenser; la taxe s'applique au moment de l'utiliser, comme sur toute addition.",
+
+  "Four steps,": "Quatre étapes,",
+  "no fuss.": "sans tracas.",
+  "Pick one of the four above and pay by card. It takes a minute.":
+    "Choisissez l'un des quatre montants ci-dessus et payez par carte. Cela prend une minute.",
+  "Tell us how to send it": "Dites-nous comment l'envoyer",
+  "At checkout you choose: collect a printed certificate at the restaurant, or have a digital one emailed. You can give us the recipient's name and a short message to go with it.":
+    "Au moment du paiement, vous choisissez : récupérer un chèque imprimé au restaurant, ou en recevoir un numérique par courriel. Vous pouvez nous donner le nom du destinataire et un court message à y joindre.",
+  "We prepare it": "Nous le préparons",
+  "A printed certificate waits at the host stand under your name. A digital one is emailed within one business day.":
+    "Un chèque imprimé vous attend à l'accueil, à votre nom. Un chèque numérique est envoyé par courriel en un jour ouvrable.",
+  "They spend it": "Ils le dépensent",
+  "On food, drink, or a ticketed night. It can be used over more than one visit, and whatever is left stays on it.":
+    "Pour la nourriture, les boissons ou une soirée à billets. Il peut servir sur plus d'une visite, et le solde restant y demeure.",
+
+  "The fine print, in plain words": "Les petits caractères, en mots simples",
+  "No expiry,": "Aucune expiration,",
+  "no fees.": "aucuns frais.",
+  "Ontario does not allow a gift card like this to expire, and we would not want it to. There is no activation fee, no monthly fee, and nothing is taken off it for sitting unused. Lost it? Call us with the name it was bought under and we will look it up.":
+    "L'Ontario ne permet pas qu'un chèque-cadeau comme celui-ci expire, et nous n'en voudrions pas autrement. Aucuns frais d'activation, aucuns frais mensuels, et rien n'en est retiré parce qu'il dort. Perdu ? Appelez-nous avec le nom sous lequel il a été acheté et nous le retrouverons.",
+
+  "Or just call": "Ou appelez simplement",
+  "We can take it": "Nous pouvons le prendre",
+  "by phone.": "par téléphone.",
+  "Prefer a person, want an amount that is not listed, or buying several for a team? Call and we will sort it out.":
+    "Vous préférez parler à quelqu'un, voulez un montant qui n'est pas listé, ou en achetez plusieurs pour une équipe ? Appelez et nous arrangerons cela.",
+  "Find us →": "Nous trouver →",
+
   /* ---- privacy policy ---- */
   "Privacy Policy · Speakeasy Ottawa": "Politique de confidentialité · Speakeasy Ottawa",
   "What personal information Speakeasy Ottawa collects, why we collect it, and the choices you have. Written to Canada's privacy law, PIPEDA.":
