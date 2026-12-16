@@ -125,7 +125,7 @@ project → Settings → Environment variables**, for Production *and* Preview:
 | `SOCIETY_JOIN_URL` | the Stripe payment link for the $50/month membership | Plaintext |
 | `STRIPE_WEBHOOK_SECRET` | the `whsec_…` signing secret from the Stripe webhook endpoint | **Secret** (Encrypt) |
 | `STRIPE_SECRET_KEY` | optional; only so a cancellation can name the member | **Secret** (Encrypt) |
-| `GIFT_50_URL` | the Stripe payment link for the $50 gift certificate | Plaintext |
+| `GIFT_50_URL` | **optional**; overrides the built-in $50 gift link | Plaintext |
 | `GIFT_100_URL` | likewise, $100 | Plaintext |
 | `GIFT_150_URL` | likewise, $150 | Plaintext |
 | `GIFT_200_URL` | likewise, $200 | Plaintext |
@@ -231,11 +231,25 @@ Four amounts on `/gift-cards`: **$50, $100, $150, $200**. Each button goes to
 the buyer to Stripe. The links live in the four `GIFT_*_URL` variables above
 and nowhere else, so changing one is a dashboard edit, not a code change.
 
-**The page works before the links exist.** A variable that is empty, mistyped,
-not a Stripe URL, or a test-mode link sends the buyer to the "call us" block at
-the foot of the page instead of to a broken checkout. Same `payable()` check
-the Society Join button uses, exported from `functions/api/join.js` so there is
-one copy of it rather than two that can drift.
+**The four links are already live and built into `functions/api/gift.js`**, so
+nothing has to be set in Cloudflare for the buttons to work. They are public
+URLs, the same ones the buttons send people to, so there is nothing secret in
+the repo. Setting `GIFT_50_URL` and friends overrides them, which is how a link
+gets replaced without a deploy.
+
+Whichever value is used, a link that is empty, mistyped, not a Stripe URL, or
+a **test-mode** link sends the buyer to the "call us" block at the foot of the
+page instead of to a broken checkout. Same `payable()` check the Society Join
+button uses, exported from `functions/api/join.js` so there is one copy of it
+rather than two that can drift.
+
+| | |
+| --- | --- |
+| Product | `prod_VooKVpiAIPfkRY` |
+| $50 | https://buy.stripe.com/3cIfZgfzd15N1w690e6oo0f |
+| $100 | https://buy.stripe.com/dRm28q3Qv6q75Mm7Wa6oo0g |
+| $150 | https://buy.stripe.com/aFaaEW0Ej3dVgr0a4i6oo0h |
+| $200 | https://buy.stripe.com/4gMaEW2MrbKr3Ee5O26oo0i |
 
 ### No HST on the sale
 
@@ -257,33 +271,36 @@ dormancy or monthly fee may be charged against it
 ([Ontario](https://www.ontario.ca/page/buying-or-using-gift-cards)). The page
 says so in plain words. Honour it.
 
-### Setting it up in Stripe
+### How it is set up in Stripe
 
-One product, four prices, four payment links, all in **live mode**.
+Already done, in **live mode**: one product, four one-time CAD prices, four
+payment links. Recorded here so a replacement is built the same way.
 
 | | |
 | --- | --- |
-| Product | **Speakeasy Ottawa Gift Certificate** |
-| Prices | 50.00, 100.00, 150.00, 200.00 CAD, **one-time**, no tax behaviour |
-| Payment Links | one per price, active, live mode |
-| Metadata on each link | **`purpose` = `gift-certificate`** |
-| After payment | redirect to `https://speakeasyottawa.com/gift-cards` |
-| Collect | name, email, phone |
+| Prices | 50, 100, 150, 200 CAD, **one-time**, tax behaviour unspecified |
+| Automatic tax | **off** — see above; the sale is not a supply |
+| Metadata on each link | `purpose` = `gift-certificate`, `denomination` = the amount |
+| After payment | a hosted confirmation page saying what happens next |
+| Collects | name, email, phone |
+| Promotion codes | off |
 
 **The metadata is not optional.** The webhook decides a one-time payment is a
 gift certificate by `purpose`, and nothing else. An event deposit can also be a
 one-off $100, and must not be mistaken for one. A link without it takes the
 money and sends no notification; the payment still shows in Stripe.
 
-Add these **custom fields** to every link, with exactly these keys, because the
-webhook reads them by key:
+The three **custom fields**, read by key — Stripe allows three per link, which
+is why the recipient's name and email share one rather than losing the message:
 
 | Key | Label | Type | Required |
 | --- | --- | --- | --- |
 | `delivery` | How should we get it to you? | Dropdown: `pickup` = "I will collect it at the restaurant", `email` = "Email it to the recipient" | yes |
-| `recipient` | Who is it for? | Text | no |
-| `recipientemail` | Their email, if we are sending it | Text | no |
+| `recipient` | Who is it for? Name, and their email if we are sending it | Text | no |
 | `message` | A short message to write on it | Text | no |
+
+The existing webhook endpoint already listens for `checkout.session.completed`,
+so gift purchases arrive at it with no change needed in Stripe.
 
 ### What happens when somebody buys one
 

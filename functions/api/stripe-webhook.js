@@ -154,8 +154,9 @@ async function onGiftPurchase(env, session) {
     ['Bought by', d.name],
     ['Their email', d.email],
     ['Their phone', d.phone],
-    ['For (recipient)', field(session, 'recipient')],
-    ['Send it to', field(session, 'recipientemail')],
+    /* Stripe allows three custom fields on a payment link, so the recipient's
+       name and email share one rather than losing the gift message. */
+    ['For (name, and email if sending)', field(session, 'recipient')],
     ['Message to write on it', field(session, 'message')],
     ['Next', how === 'email'
       ? 'Email the certificate within one business day, as the page promises.'
