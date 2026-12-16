@@ -2004,6 +2004,22 @@ html:not(.js) .enq[hidden]{display:block!important}
 .rules__list p{grid-column:2;margin:0;color:var(--cream-2);line-height:1.6}
 .rules__date{margin:1.6rem 0 0;font-size:.85rem;color:var(--muted);text-align:center}
 
+/* ---- gift certificate denominations (gift-cards.html) ----
+   Four tiles that collapse to two and then one. auto-fit rather than a fixed
+   four, so a fifth denomination needs no CSS. */
+.denoms{list-style:none;margin:0;padding:0;display:grid;gap:14px;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.denoms li{padding:28px 20px;border:1px solid var(--line-soft);border-radius:14px;
+  text-align:center;display:grid;gap:12px;transition:border-color .3s var(--ease);
+  /* amount, blurb, button: the blurb takes the slack so the buttons line up
+     across the row however many lines each one wraps to. */
+  grid-template-rows:auto 1fr auto}
+.denoms li:hover{border-color:var(--line)}
+.denoms__amt{font-family:var(--f-display);font-weight:700;color:var(--gold);line-height:1;
+  font-size:clamp(1.9rem,4vw,2.5rem)}
+.denoms p{margin:0;color:var(--cream-2);font-size:.98rem}
+.denoms .btn{width:100%}
+
 /* ---- plain legal document (privacy.html) ----
    A policy is read, not skimmed: one column at a comfortable measure, headings
    that separate rather than shout. Bulleted points reuse .booking__points. */

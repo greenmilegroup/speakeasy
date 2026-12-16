@@ -17,8 +17,11 @@
 
    A test-mode link is the dangerous case, because it is a genuine Stripe URL
    and looks entirely normal: the visitor reaches a real-looking checkout that
-   silently declines every real card, and the venue never hears about it. */
-function payable(raw) {
+   silently declines every real card, and the venue never hears about it.
+
+   Exported because /api/gift hands out four more Stripe links and must hold
+   them to the same test. One copy of this check, not two that can drift. */
+export function payable(raw) {
   let u;
   try { u = new URL(String(raw || '').trim()); } catch { return null; }
   if (u.protocol !== 'https:') return null;
