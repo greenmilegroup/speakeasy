@@ -10,10 +10,21 @@
  * filled in, that button sends the buyer to the phone number rather than to a
  * checkout that is not there.
  *
- * Environment, one per denomination:
+ * Environment, one per denomination, each optional:
  *   GIFT_50_URL  GIFT_100_URL  GIFT_150_URL  GIFT_200_URL
  */
 import { payable } from './join.js';
+
+/* The live payment links, so the buttons work with nothing set in the
+   dashboard. These are public URLs — they are what the buttons send people to
+   — so there is nothing here to keep secret. An environment variable of the
+   same name wins, which is how a link gets replaced without a deploy. */
+const DEFAULT_LINKS = {
+  '50':  'https://buy.stripe.com/3cIfZgfzd15N1w690e6oo0f',
+  '100': 'https://buy.stripe.com/dRm28q3Qv6q75Mm7Wa6oo0g',
+  '150': 'https://buy.stripe.com/aFaaEW0Ej3dVgr0a4i6oo0h',
+  '200': 'https://buy.stripe.com/4gMaEW2MrbKr3Ee5O26oo0i',
+};
 
 /* The denominations the site sells. A request for anything else — a typo, a
    crawler, somebody trying ?amount=1 — is not an error page, just the gift
@@ -39,7 +50,7 @@ export function onRequestGet({ request, env }) {
 
   if (!AMOUNTS.includes(amount)) return back('');
 
-  const link = payable(env[`GIFT_${amount}_URL`]);
+  const link = payable(env[`GIFT_${amount}_URL`] || DEFAULT_LINKS[amount]);
   if (link && link !== 'test') return redirect(link);
 
   console.error(link === 'test'
