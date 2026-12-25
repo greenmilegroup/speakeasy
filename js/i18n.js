@@ -684,7 +684,6 @@ const FR = {
   "Tickets · Speakeasy Ottawa": "Billets · Speakeasy Ottawa",
   "Tickets for concerts at Speakeasy Ottawa, 55 York Street in the ByWard Market. New Year's Eve, Sinatra, a candlelight tribute to Rihanna, Raphael Weinroth-Browne.":
     "Billets pour les concerts au Speakeasy Ottawa, 55, rue York, Marché By. Nouvel An, Sinatra, un hommage aux chandelles à Rihanna, Raphael Weinroth-Browne.",
-  "Tickets": "Billets",
   "On Sale Now": "En vente",
   "The nights worth crossing town for. Every other night on our stage is free with a table — these are the ones you book ahead.":
     "Les soirées qui valent le déplacement. Tous les autres soirs, la scène est gratuite avec une table — voici celles qui se réservent à l'avance.",
@@ -720,7 +719,6 @@ const FR = {
   "Dinner is separate": "Le souper est à part",
   "The kitchen and the full bar are open à la carte through the evening. A ticket is for the show; you order as you would any night.":
     "La cuisine et le bar complet sont ouverts à la carte toute la soirée. Le billet donne accès au spectacle; vous commandez comme n'importe quel soir.",
-  "Come early": "Arrivez tôt",
   "Doors open half an hour before the music on most nights. The room is small and the good seats go to whoever is in them.":
     "Les portes ouvrent une demi-heure avant la musique la plupart des soirs. La salle est petite et les bonnes places reviennent à qui s'y assoit.",
   "Questions, or a group": "Des questions, ou un groupe",
