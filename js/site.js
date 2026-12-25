@@ -61,6 +61,7 @@ const FINE = `<span>© 2022 Speakeasy Ottawa · ByWard Market · Please enjoy re
 /* Pages linked from the footer but not the header: the offers each have a page
    of their own for search, while the header stays six items. */
 const MORE = [
+  ['tickets', 'tickets.html', 'Tickets'],
   ['happy', 'happy-hour.html', 'Happy Hour'],
   ['prix', 'prix-fixe.html', 'Three Courses'],
 ];

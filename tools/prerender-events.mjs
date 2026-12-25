@@ -53,6 +53,9 @@ function isoLocal(d) {
 
 const fmtTime = d => { const { h, min } = vp(d); const ap = h >= 12 ? 'PM' : 'AM'; const hh = h % 12 || 12; return min ? `${hh}:${pad(min)} ${ap}` : `${hh} ${ap}`; };
 const fmtFull = d => { const v = vp(d); return `${DAY[v.dow]} · ${MON[v.m]} ${v.d} · ${fmtTime(d)}`; };
+/* fmtFull carries the time; the tickets page prints the times itself, because
+   a night can have two. */
+const fmtDate = d => { const v = vp(d); return `${DAY[v.dow]} · ${MON[v.m]} ${v.d}`; };
 const dayKey = d => { const v = vp(d); return `${v.y}-${pad(v.m + 1)}-${pad(v.d)}`; };
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -234,16 +237,61 @@ function eventLd(ev) {
   };
 }
 
+/* ---------- the tickets page ----------
+   One card per show, not per set. Nissita and Raphael each play twice on the
+   night but sell through a single Eventbrite listing, so two cards with the
+   same button would read as two things to buy. Group by that listing. */
+function byListing(list) {
+  const out = new Map();
+  for (const ev of list) {
+    const key = `${ev.startsAt.slice(0, 10)}|${ev.title}|${ticketHref(ev)}`;
+    if (!out.has(key)) out.set(key, { ...ev, times: [] });
+    out.get(key).times.push(ev.date);
+  }
+  return [...out.values()];
+}
+
+/* "6 PM and 8:30 PM" — js/i18n.js splits on " and " to translate both. */
+const timesLabel = (times) => times.map(fmtTime).join(' and ');
+const whenLabel = (ev) => `${fmtDate(ev.date)} · ${timesLabel(ev.times)}`;
+
+function tixFeatureHtml(ev) {
+  if (!ev) return '';
+  return `<p class="tix__flag">The big one</p>`
+    + (ev.kicker ? `<p class="kicker">${esc(ev.kicker)}</p>` : '')
+    + `<h2 class="tix__title">${esc(ev.title)}</h2>`
+    + `<p class="tix__when">${esc(whenLabel(ev))}</p>`
+    + (ev.blurb ? `<p class="tix__blurb">${esc(ev.blurb)}</p>` : '')
+    + `<p class="tix__cta"><a class="btn btn--gold" href="${esc(ticketHref(ev))}" target="_blank" rel="noopener">Get tickets</a></p>`
+    + `<p class="tix__where">Sold on Eventbrite. Your seat is confirmed before you arrive.</p>`;
+}
+
+function tixListHtml(list) {
+  if (!list.length) return '<li class="tix__empty"><p>Nothing on sale just now. Call 613-241-6221 and we will tell you what is coming.</p></li>';
+  return list.map(ev =>
+    `<li class="tix">`
+    + (ev.kicker ? `<p class="kicker">${esc(ev.kicker)}</p>` : '')
+    + `<h3 class="tix__title">${esc(ev.title)}</h3>`
+    + `<p class="tix__when">${esc(whenLabel(ev))}</p>`
+    + (ev.blurb ? `<p class="tix__blurb">${esc(ev.blurb)}</p>` : '')
+    + `<p class="tix__cta"><a class="btn btn--gold" href="${esc(ticketHref(ev))}" target="_blank" rel="noopener">Get tickets</a></p>`
+    + `</li>`).join('');
+}
+
 /* ---------- write ---------- */
 
 const page = at('dist/events.html');
 let html = readFileSync(page, 'utf8');
 
-const fill = (id, inner) => {
+/* Fills one container, and stops the build if it is not there. A regex that
+   matches nothing would ship an empty board that still looks right in a
+   browser, because the script fills it a moment later. */
+const fillIn = (src, id, inner, where) => {
   const re = new RegExp(`(<[^>]*id="${id}"[^>]*>)([\\s\\S]*?)(</(?:div|ul|p)>)`);
-  if (!re.test(html)) { console.error(`prerender: #${id} not found in dist/events.html`); process.exit(1); }
-  html = html.replace(re, (_, open, __, close) => open + inner + close);
+  if (!re.test(src)) { console.error(`prerender: #${id} not found in ${where}`); process.exit(1); }
+  return src.replace(re, (_, open, __, close) => open + inner + close);
 };
+const fill = (id, inner) => { html = fillIn(html, id, inner, 'dist/events.html'); };
 
 fill('whatsonFeature', featureHtml(ticketed[0]));
 fill('ticketList', ticketListHtml(ticketed.slice(1)));
@@ -254,6 +302,18 @@ const ld = `<script type="application/ld+json" data-events>${JSON.stringify(even
 html = html.replace('</head>', ld + '</head>');
 
 writeFileSync(page, html);
+
+/* The same data again, sold rather than listed. Eventbrite links live only in
+   this file and the JSON, never in a source page, which is why they keep their
+   ?aff=website tracking without tripping check-links.mjs. */
+const tixPage = at('dist/tickets.html');
+const grouped = byListing(ticketed);
+let tix = readFileSync(tixPage, 'utf8');
+tix = fillIn(tix, 'tixFeature', tixFeatureHtml(grouped[0]), 'dist/tickets.html');
+tix = fillIn(tix, 'tixList', tixListHtml(grouped.slice(1)), 'dist/tickets.html');
+tix = tix.replace('</head>', ld + '</head>');
+writeFileSync(tixPage, tix);
+console.log(`  tickets page: ${grouped.length} on sale`);
 
 /* Read back what was written. A regex that matches but captures nothing fails
    silently and ships an empty board that still looks fine in the browser,

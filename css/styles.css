@@ -2021,6 +2021,33 @@ html:not(.js) .enq[hidden]{display:block!important}
 .rules__list p{grid-column:2;margin:0;color:var(--cream-2);line-height:1.6}
 .rules__date{margin:1.6rem 0 0;font-size:.85rem;color:var(--muted);text-align:center}
 
+/* ---- tickets (tickets.html) ----
+   One featured show in gold, the rest in a plain grid. The feature is the only
+   gold-bordered block on the site, which is the point: it is the night the
+   room most wants sold. */
+.tix__feature{max-width:860px;margin:0 auto;padding:clamp(28px,4vw,52px);
+  border:1px solid var(--gold);border-radius:var(--radius);text-align:center;
+  background:radial-gradient(120% 140% at 50% 0%,rgba(201,162,39,.10),transparent 70%)}
+.tix__flag{margin:0 0 .9rem;font-family:var(--f-deco);font-weight:var(--w-deco);
+  letter-spacing:.22em;text-transform:uppercase;font-size:.7rem;color:var(--gold)}
+.tix__feature .tix__title{font-size:clamp(2rem,4.4vw,3.1rem)}
+.tix__title{margin:.2rem 0 .6rem;font-family:var(--f-display);font-weight:700;
+  color:var(--cream);letter-spacing:.02em;font-size:clamp(1.3rem,2.2vw,1.65rem);line-height:1.15}
+.tix__when{margin:0 0 .9rem;color:var(--gold-hi);font-family:var(--f-deco);
+  font-weight:var(--w-deco);letter-spacing:.08em;font-size:.86rem}
+.tix__blurb{margin:0 auto 1.4rem;color:var(--cream-2);line-height:1.65;max-width:52ch}
+.tix__cta{margin:0}
+.tix__where{margin:1.1rem 0 0;font-size:.82rem;color:var(--muted)}
+
+.tix__list{list-style:none;margin:0;padding:0;display:grid;gap:16px;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.tix{padding:28px 24px;border:1px solid var(--line-soft);border-radius:14px;
+  display:grid;gap:10px;align-content:start;grid-template-rows:auto auto auto 1fr auto;
+  transition:border-color .3s var(--ease)}
+.tix:hover{border-color:var(--line)}
+.tix .tix__blurb{margin:0}
+.tix__empty{grid-column:1/-1;text-align:center;color:var(--muted)}
+
 /* ---- gift certificate denominations (gift-cards.html) ----
    Four tiles that collapse to two and then one. auto-fit rather than a fixed
    four, so a fifth denomination needs no CSS. */
