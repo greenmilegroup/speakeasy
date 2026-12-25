@@ -680,6 +680,57 @@ const FR = {
   "The Table &": "La Table &",
   "Happy Hour.": "Happy Hour.",
 
+  /* ---- tickets ---- */
+  "Tickets · Speakeasy Ottawa": "Billets · Speakeasy Ottawa",
+  "Tickets for concerts at Speakeasy Ottawa, 55 York Street in the ByWard Market. New Year's Eve, Sinatra, a candlelight tribute to Rihanna, Raphael Weinroth-Browne.":
+    "Billets pour les concerts au Speakeasy Ottawa, 55, rue York, Marché By. Nouvel An, Sinatra, un hommage aux chandelles à Rihanna, Raphael Weinroth-Browne.",
+  "On Sale Now": "En vente",
+  "The nights worth crossing town for. Every other night on our stage is free with a table — these are the ones you book ahead.":
+    "Les soirées qui valent le déplacement. Tous les autres soirs, la scène est gratuite avec une table — voici celles qui se réservent à l'avance.",
+
+  "The big one": "L'événement",
+  "Get tickets": "Prendre des billets",
+  "Sold on Eventbrite. Your seat is confirmed before you arrive.":
+    "Vendus sur Eventbrite. Votre place est confirmée avant même d'arriver.",
+  "Also on sale": "Également en vente",
+  "The rest of": "Le reste de",
+  "the season.": "la saison.",
+
+  "With Alyssa Hope. Doors at 5:45. Dinner from 6, dinner and party at 7:30, VIP booths at 7:45, and party doors at 10:30.":
+    "Avec Alyssa Hope. Ouverture des portes à 17 h 45. Souper dès 18 h, souper et fête à 19 h 30, loges VIP à 19 h 45, portes de la fête à 22 h 30.",
+  "With Woods & Gummeson. Doors at 5:30, music at 6. Two 45-minute sets with a short break.":
+    "Avec Woods & Gummeson. Portes à 17 h 30, musique à 18 h. Deux prestations de 45 minutes avec une courte pause.",
+  "Nissita Francis, live": "Nissita Francis, en direct",
+  "Nissita Francis, late show": "Nissita Francis, représentation tardive",
+  "Empyrean, live": "Empyrean, en direct",
+  "Empyrean, late show": "Empyrean, représentation tardive",
+  "A Candlelight Tribute to Rihanna": "Un hommage aux chandelles à Rihanna",
+  "Doors at 5:30 for the six o’clock show. Dinner and the full bar à la carte all evening.":
+    "Portes à 17 h 30 pour la représentation de 18 h. Souper et bar complet à la carte toute la soirée.",
+  "Doors at 8:30. Dinner and the full bar à la carte all evening.":
+    "Portes à 20 h 30. Souper et bar complet à la carte toute la soirée.",
+
+  "Before you book": "Avant de réserver",
+  "What to": "À quoi vous",
+  "expect.": "attendre.",
+  "Your seat is confirmed": "Votre place est confirmée",
+  "Tickets are sold through Eventbrite, so you get a confirmation and a ticket to show at the door. Bring it on your phone.":
+    "Les billets sont vendus sur Eventbrite : vous recevez une confirmation et un billet à présenter à la porte. Apportez-le sur votre téléphone.",
+  "Dinner is separate": "Le souper est à part",
+  "The kitchen and the full bar are open à la carte through the evening. A ticket is for the show; you order as you would any night.":
+    "La cuisine et le bar complet sont ouverts à la carte toute la soirée. Le billet donne accès au spectacle; vous commandez comme n'importe quel soir.",
+  "Doors open half an hour before the music on most nights. The room is small and the good seats go to whoever is in them.":
+    "Les portes ouvrent une demi-heure avant la musique la plupart des soirs. La salle est petite et les bonnes places reviennent à qui s'y assoit.",
+  "Questions, or a group": "Des questions, ou un groupe",
+  ". For a table of eight or more on a ticketed night, call rather than book online.":
+    ". Pour une table de huit personnes ou plus lors d'une soirée à billets, appelez plutôt que de réserver en ligne.",
+
+  "Every other night": "Tous les autres soirs",
+  "Live music,": "Musique live,",
+  "Thursday, Friday and Saturday there is someone on the stage and it costs nothing — book a table and stay for the set.":
+    "Les jeudis, vendredis et samedis, quelqu'un est sur scène et cela ne coûte rien — réservez une table et restez pour le spectacle.",
+  "Book a table →": "Réserver une table →",
+
   /* ---- gift certificates ---- */
   "Gift Certificates · Speakeasy Ottawa": "Chèques-cadeaux · Speakeasy Ottawa",
   "Speakeasy Ottawa gift cards and certificates, $50 to $200. Collect it at the restaurant or have it emailed. Never expires, no fees. 55 York Street, ByWard Market.":
@@ -823,6 +874,8 @@ const MON_FULL_FR = { January: 'janvier', February: 'février', March: 'mars', A
 
 function timeFr(t) {
   const s = String(t).trim();
+  /* A ticketed night can run two shows: "6 PM and 8:30 PM". */
+  if (/ and /i.test(s)) return s.split(/ and /i).map(timeFr).join(' et ');
   if (/^midnight$/i.test(s)) return 'minuit';
   const m = s.match(/^(\d{1,2})(?::(\d{2}))?\s*(AM|PM)$/i);
   if (!m) return s;

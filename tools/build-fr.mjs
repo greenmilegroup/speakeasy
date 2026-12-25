@@ -21,7 +21,26 @@ import { translateText } from '../js/i18n.js';
 const root = new URL('..', import.meta.url);
 const at = p => new URL(p, root);
 const SITE = 'https://speakeasyottawa.com';
-const PAGES = ['index.html', 'drinks.html', 'menu.html', 'events.html', 'host-your-event.html', 'visit.html', 'happy-hour.html', 'prix-fixe.html', 'society.html', 'society-welcome.html', 'privacy.html', 'gift-cards.html'];
+/* A key written twice is not a syntax error: JavaScript keeps the last one and
+   drops the first in silence. That is how "Come early" nearly went from "Venez
+   tôt" to "Arrivez tôt" on a page nobody was editing. Catch it at build time. */
+{
+  const src = readFileSync(at('js/i18n.js'), 'utf8');
+  const body = src.slice(src.indexOf('const FR = {'), src.indexOf('\n};'));
+  const seen = new Set(), dup = new Set();
+  for (const m of body.matchAll(/^\s*(['"])((?:\\.|(?!\1).)*)\1\s*:/gm)) {
+    const k = m[2];
+    if (seen.has(k)) dup.add(k); else seen.add(k);
+  }
+  if (dup.size) {
+    console.error(`\nbuild-fr: ${dup.size} translation key(s) written twice in js/i18n.js:\n`);
+    for (const k of dup) console.error('  - ' + JSON.stringify(k));
+    console.error('\nThe later one wins and the earlier is silently dropped. Keep one.\n');
+    process.exit(1);
+  }
+}
+
+const PAGES = ['index.html', 'drinks.html', 'menu.html', 'events.html', 'host-your-event.html', 'visit.html', 'happy-hour.html', 'prix-fixe.html', 'society.html', 'society-welcome.html', 'privacy.html', 'gift-cards.html', 'tickets.html'];
 
 /* Pages people reach by link, not by search: translated and cross-linked like
    any other, but never listed in the sitemap. */
