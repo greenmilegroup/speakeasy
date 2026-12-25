@@ -261,6 +261,7 @@ function tixFeatureHtml(ev) {
     + (ev.kicker ? `<p class="kicker">${esc(ev.kicker)}</p>` : '')
     + `<h2 class="tix__title">${esc(ev.title)}</h2>`
     + `<p class="tix__when">${esc(whenLabel(ev))}</p>`
+    + (ev.priceText ? `<p class="tix__price">${esc(ev.priceText)}</p>` : '')
     + (ev.blurb ? `<p class="tix__blurb">${esc(ev.blurb)}</p>` : '')
     + `<p class="tix__cta"><a class="btn btn--gold" href="${esc(ticketHref(ev))}" target="_blank" rel="noopener">Get tickets</a></p>`
     + `<p class="tix__where">Sold on Eventbrite. Your seat is confirmed before you arrive.</p>`;
@@ -273,6 +274,7 @@ function tixListHtml(list) {
     + (ev.kicker ? `<p class="kicker">${esc(ev.kicker)}</p>` : '')
     + `<h3 class="tix__title">${esc(ev.title)}</h3>`
     + `<p class="tix__when">${esc(whenLabel(ev))}</p>`
+    + (ev.priceText ? `<p class="tix__price">${esc(ev.priceText)}</p>` : '')
     + (ev.blurb ? `<p class="tix__blurb">${esc(ev.blurb)}</p>` : '')
     + `<p class="tix__cta"><a class="btn btn--gold" href="${esc(ticketHref(ev))}" target="_blank" rel="noopener">Get tickets</a></p>`
     + `</li>`).join('');

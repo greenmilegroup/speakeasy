@@ -2036,14 +2036,19 @@ html:not(.js) .enq[hidden]{display:block!important}
 .tix__when{margin:0 0 .9rem;color:var(--gold-hi);font-family:var(--f-deco);
   font-weight:var(--w-deco);letter-spacing:.08em;font-size:.86rem}
 .tix__blurb{margin:0 auto 1.4rem;color:var(--cream-2);line-height:1.65;max-width:52ch}
+.tix__price{margin:0;font-family:var(--f-display);font-weight:700;color:var(--gold);font-size:1.22rem;letter-spacing:.01em}
+.tix__feature .tix__price{font-size:1.5rem;margin-bottom:.2rem}
 .tix__cta{margin:0}
 .tix__where{margin:1.1rem 0 0;font-size:.82rem;color:var(--muted)}
 
 .tix__list{list-style:none;margin:0;padding:0;display:grid;gap:16px;
   grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+/* A column, not a fixed row template: a show with no kicker or no blurb would
+   have shifted every row under it. The blurb takes the slack, so the buttons
+   line up across the grid however the text wraps. */
 .tix{padding:28px 24px;border:1px solid var(--line-soft);border-radius:14px;
-  display:grid;gap:10px;align-content:start;grid-template-rows:auto auto auto 1fr auto;
-  transition:border-color .3s var(--ease)}
+  display:flex;flex-direction:column;gap:10px;transition:border-color .3s var(--ease)}
+.tix .tix__blurb{flex:1}
 .tix:hover{border-color:var(--line)}
 .tix .tix__blurb{margin:0}
 .tix__empty{grid-column:1/-1;text-align:center;color:var(--muted)}
